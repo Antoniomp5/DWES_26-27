@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <!-- Cargar la cabercera de la aplicación  -->
+    <?php require_once __DIR__ . '/layouts/head.layout.php'; ?>
+    <title>Examen 4.1 - CRUD Libros - POO Sin Encapsulación</title>
+</head>
+
+<body>
+    <!-- capa principal de la aplicación -->
+    <div class="container mt-3">
+
+        <!-- cabecera de la aplicación -->
+        <?php require_once __DIR__ . '/partials/header.partial.php'; ?>
+
+        <!-- Menú principal de la aplicación -->
+        <nav class="navbar md:navbar-expand bg-1">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="index.php">Libros</a>
+                <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon" aria-hidden="true"></span>
+                </button>
+                <dialog class="drawer drawer-end" tabindex="-1" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+                    <div class="drawer-header">
+                        <h5 class="drawer-title" id="navbarDrawerLabel">Menú</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                    </div>
+                    <div class="drawer-body mb-2 md:mb-0">
+                        <ul class="nav navbar-nav me-auto">
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="index.php">Listado</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="new.php">Nuevo</a>
+                            </li>
+                        </ul>
+                    </div>
+                </dialog>
+            </div>
+        </nav>
+
+
+        <!-- contenido principal de la aplicación -->
+        <main>
+            <div class="content">
+                <legend>Tabla de Libros</legend>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="text-end">Id</th>
+                            <th scope="col"></th>
+                            <th scope="col"></th>
+                            <th scope="col"></th>
+                            <th scope="col"></th>
+                            <th scope="col" class="text-end"></th>
+                            <th scope="col"></th>
+                            <th scope="col"></th>
+                            <th scope="col"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($libros as $indice => $libro): ?>
+                            <tr>
+                                <th scope="row" class="text-end"><?= $libro->id ?></th>
+                                <td><?= $libro->titulo ?></td>
+                                <td><?= $libro->fecha_pubicacion ? $libro->fecha_pubicacion->format('d/m/Y') : '' ?></td>
+                                <td><?= $libro->autor ?></td>
+                                <td><?= $categorias[$libro->categoria] ?? '' ?></td>
+                                <td><?= implode(', ', $tabla_libros->getIndice_etiquetas_a_nombres($libro->etiquetas ?? [])) ?></td>
+                                <td><?= $libro->numero_paginas ?></td>
+                                <td><?= $libro->stock ?></td>
+                                <td><?= number_format($libro->precio ?? ',', '.') ?></td>
+                                <!-- botones de acción -->
+                                <td>
+                                    <!--  editar -->
+                                    <a href="edit.php?id=<?= $libro->id ?>" class="btn-outline theme-success">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <!--  borrar -->
+                                    <a href="delete.php?id=<?= $libro->id ?>" class="btn-outline theme-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                    <!--  mostrar -->
+                                    <a href="show.php?id=<?= $libro->id ?>" class="btn-outline theme-info">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="9" class="text-start fw-bold">Total Libros: <?= count($libros) ?></td>
+
+                        </tr>
+                    </tfoot>
+                </table>
+            
+            </div>
+        </main>
+
+        <!-- pie de página de la aplicación -->
+        <?php require_once __DIR__ . '/partials/footer.partial.php'; ?>
+
+        <!-- js bootstrap básico 6.0 -->
+        <?php require_once __DIR__ . '/layouts/js_bootstrap.php'; ?>
+
+    </div>
+</body>
+
+</html>

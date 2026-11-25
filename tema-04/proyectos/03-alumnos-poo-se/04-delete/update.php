@@ -1,60 +1,50 @@
 <?php
 
 /*
-    controladdor: update.php
-    
-    descripción: actualiza  los detalles de un artículo en la tabla de artículos.
-
-    parámetro  GET:
-
-        - id: identificador del artículo a editar.
+    Controlador: update.php
+    Descripción: Actualiza un alumno al array de alumnos.
 */
 
-// Cargar las clases necesarias
-require_once __DIR__ . '/class/Articulo.php';
-require_once __DIR__ . '/class/Tarticulos.php';
+// Cargamos las clases necesarias
+require_once __DIR__ . '/class/Alumno.php';
+require_once __DIR__ . '/class/TablaAlumno.php';
 
+// Cargamos los detalles del formulario
+$nombre = $_POST['nombre'] ?? null;
+$apellidos = $_POST['apellidos'] ?? null;
+$email = $_POST['email'] ?? null;
+$fecha_nacimiento = isset($_POST['fecha_nacimiento']) ? new DateTime($_POST['fecha_nacimiento']) : null;
+$curso = isset($_POST['curso']) ? (int) $_POST['curso'] : null;
+$asignaturas = $_POST['asignaturas'] ?? [];
 
-// 1. Obtener id del artículo a editar desde la URL
-$id = $_GET['id'] ?? null;
+// Validación no se hace
 
-// 2. Extraemos los datos del formulario de edición enviados por POST
-$descripcion = $_POST['descripcion'] ?? null;
-$modelo = $_POST['modelo'] ?? null;
-$marca = (int) $_POST['marca']?? null;
-$categorias = $_POST['categorias'] ?? null;
-$unidades = $_POST['unidades']?? null;
-$precio = $_POST['precio']?? null;
-
-// 3. Crear un nuevo objeto de la clase Articulo con los datos actualizados
-$articulo_actualizado = new Articulo(
+// Creamos un nuevo objeto de la clase Alumno
+$alumno = new Alumno(
     $id,
-    $descripcion, 
-    $modelo, 
-    $marca, 
-    $categorias, 
-    $unidades, 
-    $precio
+    $nombre, 
+    $apellidos, 
+    $email, 
+    $fecha_nacimiento, 
+    $curso, 
+    $asignaturas
 );
 
-// 4. Crear objeto de la clase Tarticulos
-$tabla_articulos = new Tarticulos();    
+// Creamos un objeto de la clase TablaAlumnos
+$tabla_alumnos = new TablaAlumnos();
 
-// 5. Cargar los datos en la tabla de  artículos
-$tabla_articulos->addArticulos();
+// Cargamos los datos iniciales
+$tabla_alumnos->addAlumnos();
 
-// 5. Obtener indice del articulo a editar
-$indice = $tabla_articulos->getIndiceById($id);
+// Añadimos el nuevo alumno al array de alumnos
+$tabla_alumnos->create($alumno);
 
-// 6. Actualizar el artículo en la tabla de artículos
-$tabla_articulos->update($indice, $articulo_actualizado);
+// Cargamos los arrays de cursos y asignaturas para la vista
+$cursos = TablaAlumnos::getCursos();
+$asignaturas = TablaAlumnos::getAsignaturas();
 
-// 7. Cargar la tabla de artículos actualizada
-$articulos = $tabla_articulos->tarticulos;
+// Cargamos la tabla de alumnos (el atributo público en TablaAlumnos se llama $talumno)
+$alumnos = $tabla_alumnos->talumno;
 
-// 8. Cargar la lista de marcas y categorías para la vista principal
-$marcas = Tarticulos::getMarcas();
-$categorias = Tarticulos::getCategorias();
-
-// 9. Cargar la vista principal de la aplicación
+// Cargamos la vista principal de la aplicación
 require_once __DIR__ . '/views/index.view.php';

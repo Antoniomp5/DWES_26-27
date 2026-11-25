@@ -17,13 +17,13 @@
         <!-- Menú principal de la aplicación -->
         <nav class="navbar md:navbar-expand bg-1">
             <div class="container-fluid">
-                <a class="navbar-brand" href="index.php">Artículos</a>
+                <a class="navbar-brand" href="index.php">Alumnos</a>
                 <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon" aria-hidden="true"></span>
                 </button>
                 <dialog class="drawer drawer-end" tabindex="-1" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
                     <div class="drawer-header">
-                        <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
+                        <h5 class="drawer-title" id="navbarDrawerLabel">Menú</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
                     </div>
                     <div class="drawer-body mb-2 md:mb-0">
@@ -40,62 +40,64 @@
             </div>
         </nav>
 
+
         <!-- contenido principal de la aplicación -->
         <main>
             <div class="content">
-                <legend>Tabla de artículos - POO</legend>
+                <legend>Tabla de alumnos - POO</legend>
 
                 <table class="table">
                     <thead>
                         <tr>
                             <th scope="col" class="text-end">Id</th>
-                            <th scope="col">Descripción</th>
-                            <th scope="col">Modelo</th>
-                            <th scope="col">Marca</th>
-                            <th scope="col">Categorías</th>
-                            <th scope="col" class="text-end">Unidades</th>
-                            <th scope="col" class="text-end">Precio</th>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Apellidos</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Fecha Nacimiento</th>
+                            <th scope="col" class="text-end">Edad</th>
+                            <th scope="col">Curso</th>
+                            <th scope="col">Asignaturas</th>
                             <th scope="col">Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <?php foreach ($articulos as $indice => $articulo): ?>
+                        <?php foreach ($alumnos as $indice => $alumno): ?>
                             <tr>
-                                <th scope="row" class="text-end"><?= $articulo->id ?></th>
-                                <td><?= $articulo->descripcion ?></td>
-                                <td><?= $articulo->modelo ?></td>
-                                <td><?= $marcas[$articulo->marca] ?></td>
-                                <td><?= implode(', ', $tabla_articulos->get_indice_categorias_a_nombres($articulo->categorias)) ?></td>
-                                <td class="text-end"><?= $articulo->unidades ?></td>
-                                <td class="text-end"><?= number_format($articulo->precio, 2, ',', '.') ?> €</td>
+                                <th scope="row" class="text-end"><?= $alumno->id ?></th>
+                                <td><?= $alumno->nombre ?></td>
+                                <td><?= $alumno->apellidos ?></td>
+                                <td><?= $alumno->email ?></td>
+                                <td><?= $alumno->f_nacimiento ? $alumno->f_nacimiento->format('d/m/Y') : '' ?></td>
+                                <td class="text-end"><?= $alumno->getEdad() ?></td>
+                                <td><?= $cursos[$alumno->cursos] ?? '' ?></td>
+                                <td><?= implode(', ', $tabla_alumnos->get_indice_asignaturas_a_nombres($alumno->asignaturas ?? [])) ?></td>
                                 <!-- botones de acción -->
                                 <td>
                                     <!--  editar -->
-                                    <a href="edit.php?id=<?= $indice ?>" class="btn-outline theme-success">
+                                    <a href="edit.php?id=<?= $alumno->id ?>" class="btn-outline theme-success">
                                         <i class="bi bi-pencil-square"></i>
                                     </a>
                                     <!--  borrar -->
-                                    <a href="delete.php?id=<?= $indice ?>" class="btn-outline theme-danger">
+                                    <a href="delete.php?id=<?= $alumno->id ?>" class="btn-outline theme-danger">
                                         <i class="bi bi-trash"></i>
                                     </a>
                                     <!--  mostrar -->
-                                    <a href="show.php?id=<?= $indice ?>" class="btn-outline theme-info">
+                                    <a href="show.php?id=<?= $alumno->id ?>" class="btn-outline theme-info">
                                         <i class="bi bi-eye"></i>
                                     </a>
                                 </td>
-
                             </tr>
                         <?php endforeach; ?>
                     </tbody>
                     <tfoot>
                         <tr>
-                            <td colspan="7">Total</td>
-                            <td><?= count($articulos) ?></td>
+                            <td colspan="9" class="text-start fw-bold">Total Alumnos: <?= count($alumnos) ?></td>
+
                         </tr>
                     </tfoot>
                 </table>
+            
             </div>
-
         </main>
 
         <!-- pie de página de la aplicación -->

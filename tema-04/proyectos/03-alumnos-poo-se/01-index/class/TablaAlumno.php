@@ -12,6 +12,11 @@
         - getAsignaturas()
         - addAlumnos()
         - get_indice_asignaturas_a_nombres()
+        - create()
+        - getAlumnoById()
+        - getIndiceById()
+        - update()
+        - delete()
 */
 
 class TablaAlumnos
@@ -149,4 +154,63 @@ class TablaAlumnos
 
         return $nombres;
     }
+
+    /*
+        Método create()
+        Descripción: Añade un nuevo objeto de la clase Alumno al array $talumno
+    */
+    public function create(Alumno $alumno): void
+    {
+        $this->talumno[] = $alumno;
+    }
+
+    /*
+        Método: getAlumnoById()
+        Descripción: Devuelve un objeto de la clase Alumno a partir de su id
+    */
+    public function getAlumnoById(int $id): ?Alumno
+    {
+        foreach ($this->talumno as $alumno) {
+            if ($alumno->id === $id) {
+                return $alumno;
+            }
+        }
+        return null;
+    }
+
+    /*
+        Método: getIndiceById()
+        Descripción: Devuelve el índice del array de alumnos a partir de su id
+    */
+    public function getIndiceById(int $id): ?int
+    {
+        foreach ($this->talumno as $indice => $alumno) {
+            if ($alumno->id === $id) {
+                return $indice;
+            }
+        }
+        return null;
+    }
+
+    /*
+        Método: update()
+        Descripción: Actualiza un objeto de la clase Alumno a partir de su índice
+    */
+    public function update(int $indice, Alumno $alumno_actualizado): void
+    {
+        $this->talumno[$indice] = $alumno_actualizado;
+    }
+
+    /*
+        Método: delete()
+        Descripción: Elimina un objeto de la clase Alumno a partir de su índice
+    */
+    public function delete(int $indice): void
+    {
+        unset($this->talumno[$indice]);
+        
+        // Reindexar el array para mantener los índices consecutivos
+        $this->talumno = array_values($this->talumno);
+    }
 }
+

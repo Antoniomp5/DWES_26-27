@@ -9,26 +9,35 @@
         - id: identificador del artículo a editar.
 */
 
-// Cargar las clases necesarias
-require_once __DIR__ . '/class/Articulo.php';
-require_once __DIR__ . '/class/Tarticulos.php';
+// Cargar clases
+require_once __DIR__ . '/class/Alumno.php';
+require_once __DIR__ . '/class/TablaAlumno.php';
 
+// Models - no lo necesitamos NO BASE DE DATOS
 
-// 1. Obtener id del artículo a editar desde la URL
-$id = $_GET['id'] ?? null;
+// 2. Obtener el id de la URL
+$id = isset($_GET['id']) ? (int) $_GET['id'] : null;
 
-// 2. Crear objeto de la clase Tarticulos
-$tabla_articulos = new Tarticulos();
+// 3. Crear objeto TablaAlumnos y cargar datos iniciales
+$tabla_alumnos = new TablaAlumnos();
+$tabla_alumnos->addAlumnos();
 
-// 3. Cargar los datos en la tabla de  artículos
-$tabla_articulos->addArticulos();
+// 4. Buscar el alumno por su ID (o índice, según lo que pases en index.view.php)
+$indice = $tabla_alumnos->getIndiceById($id);
 
-// 4. Buscar el artículo a editar por su id
-$articulo = $tabla_articulos->getArticuloById($id);
+if ($indice !== null) {
+    $alumno = $tabla_alumnos->talumno[$indice];
+} else {
+    echo "Alumno no encontrado.";
+    exit;
+}
 
-// 5. Cargar las marcas y categorías para el formulario
-$marcas = Tarticulos::getMarcas();
-$categorias = Tarticulos::getCategorias();
+// 4. Obtener el array de cursos - es  metodo estático, no necesitamos crear un objeto de la clase TablaAlumnos
+$cursos = TablaAlumnos::getCursos();
 
-// 6. Carga la vista del formulario de edición
+// 5. Obtener el array de asignaturas - es  metodo estático, no necesitamos crear un objeto de la clase TablasAlumnos
+$asignaturas = TablaAlumnos::getAsignaturas();
+
+// Views
 require_once __DIR__ . '/views/edit.view.php';
+

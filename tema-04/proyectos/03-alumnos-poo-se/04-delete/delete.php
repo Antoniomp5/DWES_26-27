@@ -1,52 +1,47 @@
 <?php
 
 /*
-    controladdor: delete.php
-    
-    descripción: elimina un articulo de la tabla a partir de  su id y redirige a la página principal.
-
-    parámetro  URL (GET):
-
-        - id: identificador del artículo a editar.
+    Controlador: delete.php
+    Descripción: Elimina un alumno de la tabla a partir de su id y carga la vista principal.
+    Parámetro URL (GET):
+        - id: identificador del alumno a eliminar.
 */
+// Cargar las clases
+require_once __DIR__ . '/class/Alumno.php';
+require_once __DIR__ . '/class/TablaAlumno.php';
 
-// Cargar las clases necesarias
-require_once __DIR__ . '/class/Articulo.php';
-require_once __DIR__ . '/class/Tarticulos.php';
-
-
-// 1. Obtener el id del artículo desde la URL
+// 1. Obtener el id del alumno desde la URL
 $id = isset($_GET['id']) ? (int) $_GET['id'] : null;
 
-// 2. Crear objeto de la clase Tarticulos
-$tabla_articulos = new Tarticulos();
+// 2. Crear objeto de la clase TablaAlumnos
+$tabla_alumnos = new TablaAlumnos();
 
-// 3. Cargar los datos
-$tabla_articulos->addArticulos();
+// 3. Cargar los datos iniciales
+$tabla_alumnos->addAlumnos();
 
 // 4. Comprobar que existe el ID
 if ($id !== null) {
 
-    // Buscar el índice del artículo
-    $indice = $tabla_articulos->getIndiceById($id);
+    // Buscar el índice del alumno
+    $indice = $tabla_alumnos->getIndiceById($id);
 
     // 5. Eliminar si existe
     if ($indice !== null) {
-        $tabla_articulos->delete($indice);
+        $tabla_alumnos->delete($indice);
     } else {
-        echo "No se ha encontrado el artículo.";
+        echo "No se ha encontrado el alumno.";
     }
 
 } else {
     echo "No se ha recibido ningún ID.";
 }
 
-// 6. Cargo la tabla de artículos actualizada
-$articulos = $tabla_articulos->tarticulos;
+// 6. Cargar la tabla de alumnos actualizada
+$alumnos = $tabla_alumnos->talumno;
 
-// 5. Cargar las marcas y categorías para el formulario
-$marcas = Tarticulos::getMarcas();
-$categorias = Tarticulos::getCategorias();
+// 7. Cargar los cursos y asignaturas para la vista
+$cursos = TablaAlumnos::getCursos();
+$asignaturas = TablaAlumnos::getAsignaturas();
 
-// 6. Carga la vista del formulario de edición
+// 8. Cargar la vista principal
 require_once __DIR__ . '/views/index.view.php';
